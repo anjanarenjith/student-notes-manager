@@ -1,0 +1,92 @@
+
+{% extends 'notes/base.html' %}
+
+{% block title %}My Study Notes{% endblock %}
+
+{% block content %}
+
+<div class="welcome-section">
+    <div>
+        <h1>Student Notes Manager 📚</h1>
+        <p>Welcome back, {{ request.user.username }}!</p>
+        <p class="subtitle">Organize your learning, one note at a time.</p>
+    </div>
+
+    <a href="{% url 'note_create' %}" class="btn btn-primary">
+        + Add New Note
+    </a>
+</div>
+
+<div class="section-heading">
+    <h2>My Study Notes</h2>
+</div>
+
+<form method="GET" class="filter-form">
+
+    <input
+        type="text"
+        name="search"
+        placeholder="Search notes..."
+        value="{{ search_query }}"
+    >
+
+    <select name="subject">
+        <option value="">All Subjects</option>
+
+        {% for subject in subjects %}
+            <option value="{{ subject }}"
+                {% if selected_subject == subject %}selected{% endif %}>
+                {{ subject }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <button type="submit" class="btn btn-primary">
+        Search
+    </button>
+
+    <a href="{% url 'note_list' %}" class="btn btn-secondary">
+        Clear
+    </a>
+
+</form>
+
+<div class="notes-grid">
+
+    {% for note in notes %}
+
+        <div class="note-card">
+
+            {% if note.is_important %}
+                <span class="important-label">⭐ Important</span>
+            {% endif %}
+
+            <h3>
+                <a href="{% url 'note_detail' note.pk %}">
+                    {{ note.title }}
+                </a>
+            </h3>
+
+            <span class="subject-label">{{ note.subject }}</span>
+
+            <p class="note-content">{{ note.content }}</p>
+
+            <a href="{% url 'note_detail' note.pk %}"
+               class="read-link">
+                Read More →
+            </a>
+
+        </div>
+
+    {% empty %}
+
+        <div class="empty-state">
+            <h3>No Notes Found 📭</h3>
+            <p>Start adding your study notes!</p>
+        </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

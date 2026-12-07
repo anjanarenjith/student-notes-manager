@@ -1,0 +1,27 @@
+
+{% extends 'notes/base.html' %}
+
+{% block title %}Register{% endblock %}
+
+{% block content %}
+
+<div class="auth-card">
+    <h1>Create Account ✨</h1>
+    <p class="subtitle">Join Student Notes Manager.</p>
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit" class="btn btn-primary btn-full">
+            Register
+        </button>
+    </form>
+
+    <p class="auth-link">
+        Already have an account?
+        <a href="{% url 'login' %}">Login</a>
+    </p>
+</div>
+
+{% endblock %}

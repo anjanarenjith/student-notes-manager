@@ -1,0 +1,43 @@
+
+{% extends 'notes/base.html' %}
+
+{% block title %}Note Details{% endblock %}
+
+{% block content %}
+
+<div class="detail-card">
+
+    <h1>{{ note.title }}</h1>
+
+    <span class="subject-label">{{ note.subject }}</span>
+
+    {% if note.is_important %}
+        <p class="important-label">⭐ Important Note</p>
+    {% else %}
+        <p class="subtitle">Normal Note</p>
+    {% endif %}
+
+    <div class="detail-content">
+        <h3>Note Content</h3>
+        <p>{{ note.content }}</p>
+    </div>
+
+    <div class="date-info">
+        <p><strong>Created:</strong> {{ note.created_at }}</p>
+        <p><strong>Last Updated:</strong> {{ note.updated_at }}</p>
+    </div>
+
+    <div class="action-buttons">
+        <a href="{% url 'note_update' note.pk %}"
+           class="btn btn-primary">Edit Note</a>
+
+        <a href="{% url 'note_delete' note.pk %}"
+           class="btn btn-danger">Delete Note</a>
+
+        <a href="{% url 'note_list' %}"
+           class="btn btn-secondary">Back</a>
+    </div>
+
+</div>
+
+{% endblock %}
